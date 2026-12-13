@@ -28,7 +28,7 @@ from nautilus_trader.persistence.catalog import ParquetDataCatalog
 import finzdata
 
 
-__version__ = "0.1.6"
+__version__ = "0.1.7"
 
 
 class FinzDataPlanError(RuntimeError):
