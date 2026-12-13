@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nautilus-finzdata"
-version = "0.1.6"
+version = "0.1.7"
 description = "FinzData for NautilusTrader: survivorship-free bars for 16,000+ US stocks, 5,100+ ETFs and 139 futures markets into a ParquetDataCatalog, plus options, GEX, ticks, FX, crypto, indexes, macro vintages, corporate actions, security master, buybacks and Research Master."
 readme = "README.md"
 license = { text = "MIT" }
