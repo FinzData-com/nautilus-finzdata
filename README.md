@@ -8,6 +8,8 @@
 
 Guide: https://finzdata.com/nautilus · Free key: https://finzdata.com/account?ref=github-nautilus · All products: https://finzdata.com/shop?ref=github-nautilus
 
+> **Our commitment is simple: the best breadth and depth of data in the industry, at the best value.** We spend hundreds of engineering hours so that you have the best data in the industry, and we are your partner in this journey. Support: info@finzdata.com
+
 ## Why FinzData
 
 People trade to make money, and a backtest decides where that money goes. NautilusTrader replays exactly the data you give it, so its event-driven engine is only as honest as your universe.
@@ -109,6 +111,6 @@ All trademarks belong to their respective owners.
 
 MIT.
 
-Support: info@finzdata.com
+Support: info@finzdata.com. Our commitment is simple: the best breadth and depth of data in the industry, at the best value. We are your partner in this journey.
 
 FinzData is built for AI, quants, data scientists and financial analysts. Clean Data. Real Insights. Real Alpha.
