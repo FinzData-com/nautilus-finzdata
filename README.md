@@ -1,4 +1,4 @@
-<p align="center"><a href="https://finzdata.com/nautilus"><img src="https://finzdata.com/assets/brand/finzdata-logo-full.png" alt="FinzData" width="360"></a></p>
+<p align="center"><a href="https://finzdata.com/nautilus?ref=github-nautilus"><img src="https://finzdata.com/assets/brand/finzdata-logo-tagline-square-dark.png" alt="FinzData: Clean Data. Real Insights. Real Alpha." width="300"></a></p>
 
 # nautilus-finzdata
 
@@ -9,6 +9,14 @@
 Guide: https://finzdata.com/nautilus · Free key: https://finzdata.com/account?ref=github-nautilus · All products: https://finzdata.com/shop?ref=github-nautilus
 
 > **Our commitment is simple: the best breadth and depth of data in the industry, at the best value.** We spend hundreds of engineering hours so that you have the best data in the industry, and we are your partner in this journey. Support: info@finzdata.com
+
+## NautilusTrader Integration
+
+FinzData supports integration with NautilusTrader, an independent open-source algorithmic trading platform.
+
+NautilusTrader is developed by Nautech Systems Pty Ltd. FinzData is an independent platform and is not affiliated with, endorsed by, or officially supported by Nautech Systems Pty Ltd.
+
+All trademarks belong to their respective owners.
 
 ## Why FinzData
 
@@ -98,14 +106,6 @@ Built-in multipliers and tick sizes for ES, MES, NQ, MNQ, YM, RTY, M2K, CL, MCL,
 - **Same data in every backtester**: [vectorbt](https://finzdata.com/vectorbt?ref=github-nautilus), [Zipline-Reloaded](https://finzdata.com/zipline?ref=github-nautilus), [QuantConnect LEAN](https://finzdata.com/quantconnect?ref=github-nautilus), backtrader, Backtesting.py and bt through `pip install finzdata`.
 
 A free key, email only, covers the last 12 months of daily data. One-time purchases are yours to keep: https://finzdata.com/shop?ref=github-nautilus
-
-## NautilusTrader Integration
-
-FinzData supports integration with NautilusTrader, an independent open-source algorithmic trading platform.
-
-NautilusTrader is developed by Nautech Systems Pty Ltd. FinzData is an independent platform and is not affiliated with, endorsed by, or officially supported by Nautech Systems Pty Ltd.
-
-All trademarks belong to their respective owners.
 
 ## License and support
 
