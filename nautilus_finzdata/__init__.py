@@ -28,7 +28,7 @@ from nautilus_trader.persistence.catalog import ParquetDataCatalog
 import finzdata
 
 
-__version__ = "0.1.7"
+__version__ = "0.1.8"
 
 
 class FinzDataPlanError(RuntimeError):
@@ -246,7 +246,9 @@ class FinzDataLoader:
                 raise FinzDataPlanError("FinzData returned no rows. Free keys cover the last 12 months; full history (every US stock since 2000, delisted included): https://finzdata.com/shop?ref=nautilus")
             return []
         if interval == "1day":
-            dates = (pd.to_datetime(df["date"]).dt.normalize() + pd.Timedelta(hours=16)).dt.tz_localize("America/New_York")  # daily bar = 16:00 New York close
+            # a daily futures bar includes trading up to the end of the Globex session, 17:00 New York
+            close = pd.Timedelta(self.futures_specs[root.upper()].get("close", "17:00") + ":00")
+            dates = (pd.to_datetime(df["date"]).dt.normalize() + close).dt.tz_localize("America/New_York")
             df["timestamp"] = dates.dt.tz_convert("UTC")
         else:
             ts_col = "ts" if "ts" in df.columns else "date"
