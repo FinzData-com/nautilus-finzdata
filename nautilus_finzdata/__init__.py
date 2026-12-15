@@ -28,7 +28,7 @@ from nautilus_trader.persistence.catalog import ParquetDataCatalog
 import finzdata
 
 
-__version__ = "0.1.8"
+__version__ = "0.1.9"
 
 
 class FinzDataPlanError(RuntimeError):
@@ -204,17 +204,21 @@ class FinzDataLoader:
         instrument = self.equity(symbol)
         if interval == "1day":
             df = self._call(self.client.prices, symbol=symbol, start=start, end=end)
+            if df.empty and not symbol.endswith("-DELISTED"):  # delisted stocks load by their old ticker
+                df = self._call(self.client.prices, symbol=f"{symbol}-DELISTED", start=start, end=end)
             if df.empty:
                 if pd.to_datetime(start) < pd.Timestamp.today() - pd.Timedelta(days=365):
-                    raise FinzDataPlanError("FinzData returned no rows. Free keys cover the last 12 months; full history (every US stock since 2000, delisted included): https://finzdata.com/shop?ref=nautilus")
+                    raise FinzDataPlanError(f"No bars for {symbol} from {start} to {end}. Check the symbol and dates, and that your key covers them. Free keys cover the last 12 months; full history: https://finzdata.com/shop?ref=nautilus")
                 return []
             dates = (pd.to_datetime(df["date"]).dt.normalize() + pd.Timedelta(hours=16)).dt.tz_localize("America/New_York")  # daily bar = 16:00 New York close
             df["timestamp"] = dates.dt.tz_convert("UTC")
         else:
             df = self._call(self.client.minutes, symbol=symbol, start=start, end=end, interval=interval)
+            if df.empty and not symbol.endswith("-DELISTED"):
+                df = self._call(self.client.minutes, symbol=f"{symbol}-DELISTED", start=start, end=end, interval=interval)
             if df.empty:
                 if pd.to_datetime(start) < pd.Timestamp.today() - pd.Timedelta(days=365):
-                    raise FinzDataPlanError("FinzData returned no rows. Free keys cover the last 12 months; full history (every US stock since 2000, delisted included): https://finzdata.com/shop?ref=nautilus")
+                    raise FinzDataPlanError(f"No bars for {symbol} from {start} to {end}. Check the symbol and dates, and that your key covers them. Free keys cover the last 12 months; full history: https://finzdata.com/shop?ref=nautilus")
                 return []
             ts = pd.to_datetime(df["ts"]).dt.tz_localize("America/New_York")
             delta = pd.Timedelta(**{{"MINUTE": "minutes", "HOUR": "hours"}[agg]: step})  # bar close = open + interval
@@ -243,7 +247,7 @@ class FinzDataLoader:
             df = df[df["contract"] == contract]
         if df.empty:
             if pd.to_datetime(start) < pd.Timestamp.today() - pd.Timedelta(days=365):
-                raise FinzDataPlanError("FinzData returned no rows. Free keys cover the last 12 months; full history (every US stock since 2000, delisted included): https://finzdata.com/shop?ref=nautilus")
+                raise FinzDataPlanError(f"No bars for {contract or root} from {start} to {end}. Check the symbol and dates, and that your key covers them. Free keys cover the last 12 months; full history: https://finzdata.com/shop?ref=nautilus")
             return []
         if interval == "1day":
             # a daily futures bar includes trading up to the end of the Globex session, 17:00 New York

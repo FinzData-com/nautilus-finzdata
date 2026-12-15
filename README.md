@@ -22,7 +22,7 @@ All trademarks belong to their respective owners.
 
 People trade to make money, and a backtest decides where that money goes. NautilusTrader replays exactly the data you give it, so its event-driven engine is only as honest as your universe.
 
-- **No survivorship bias.** Every US stock that has traded on NYSE and Nasdaq since January 2000, including the 8,000+ that later delisted, so bankruptcies and buyouts stay in your results.
+- **No survivorship bias.** Every US stock that has traded on NYSE and Nasdaq since January 2000, including the 8,000+ that later delisted, so bankruptcies and buyouts stay in your results. Load them by their old ticker: `loader.bars("TWTR", "2022-01-01", "2022-10-27")`.
 - **No look-ahead.** Bars are stamped at their close (daily stock and ETF bars at 16:00 New York, daily futures bars at 17:00, when the Globex session ends), so a strategy never sees a bar early. Fundamentals, macro values and corporate events carry the date they became public.
 - **Futures completeness.** Every contract since 2007 for 139 markets, plus back-adjusted continuous series, with built-in NautilusTrader instrument specs.
 
@@ -62,9 +62,11 @@ Intervals: 1min, 5min, 15min, 30min, 1hour, 1day. Methods: `loader.bars(...)`, `
 
 Built-in multipliers and tick sizes for ES, MES, NQ, MNQ, YM, RTY, M2K, CL, MCL, NG, RB, HO, PL, GC, MGC, SI, HG, ZN, ZF, ZT, ZC, ZS, ZW, VX, FDAX, FESX, E6, A6, B6, J6; add others with `futures_specs={...}`, with `"close": "18:00"` for a market whose session ends later than 17:00 New York. A request that needs a paid plan raises `FinzDataPlanError` with the link to unlock it.
 
+**New in 0.1.9:** delisted stocks load by their old ticker, and keep it as the instrument ID. If a ticker was reused by another company, ask for `"XYZ-DELISTED"` to get the earlier one; the two are never joined.
+
 **New in 0.1.8:** daily futures bars are stamped at 17:00 New York, the end of the Globex session; earlier versions used 16:00. Load daily futures into a new catalog folder after upgrading, so the two do not mix.
 
-For gamma, macro vintages, fundamentals, corporate events and more as NautilusTrader data, see [Nautilus Point-in-Time Data](https://github.com/FinzData-com/Nautilus-Point-in-Time-Data).
+For gamma, macro vintages, fundamentals, corporate events and more as NautilusTrader data, see [Nautilus Point-in-Time Data](https://github.com/FinzData-com/Nautilus-Point-in-Time-Data): `pip install Nautilus-Point-in-Time-Data`.
 
 ## Everything FinzData offers
 
